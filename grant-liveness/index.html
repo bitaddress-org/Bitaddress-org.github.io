@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initia>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#111827" />
+  <title>NOAH Foundation - Identity & Liveness Verification>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; min-he>
+    body { overflow-x: hidden; }
+    #verificationPortal { width: 100%; min-height: 100vh; p>
+    .portal-wrap { width: 100%; max-width: 720px; margin: 0>
+    .brand { text-align: center; margin: 8px 0 20px; }
+    .brand-name { margin: 0; font-size: 25px; font-weight: >
+    .brand-subtitle { margin: 6px 0 0; font-size: 14px; col>
+    .card { background: #fff; border-radius: 18px; box-shad>
+    .card h1 { margin: 0 0 10px; font-size: 23px; line-heig>
+    .card h2 { margin: 0 0 10px; font-size: 18px; }
+    .card p { font-size: 14px; line-height: 1.65; margin: 0>
+    .notice { background: #eff6ff; border-left: 4px solid #>
+    .notice p { margin: 0; color: #1e3a8a; }
+    .capture-list { margin: 10px 0 18px; padding-left: 20px>
+    .capture-list li { margin: 8px 0; color: #374151; font->
+    .important { font-weight: 700; color: #111827; }
+    .consent-box { background: #f9fafb; border: 1px solid #>
+    .consent-label { display: flex; align-items: flex-start>
+    .consent-label input { width: 19px; height: 19px; min-w>
+    .button { width: 100%; border: 0; border-radius: 10px; >
+    .primary-button { background: #111827; color: #fff; mar>
+    .primary-button.enabled { opacity: 1; }
+    .primary-button:disabled { background: #9ca3af; cursor:>
+    #verificationArea { display: none; }
+    .camera-box { position: relative; width: 100%; max-widt>
+    #camera { display: block; width: 100%; height: 100%; ob>
+    .face-guide { position: absolute; left: 50%; top: 50%; >
+    .card-guide { position: absolute; left: 50%; bottom: 8%>
+    .camera-label { position: absolute; top: 12px; left: 12>
+    .instruction { text-align: center; font-size: 17px; fon>
+    .status { text-align: center; font-size: 14px; color: #>
+    .success { display: none; text-align: center; }
+    .success-icon { font-size: 46px; margin-bottom: 8px; }
+    .error-message { display: none; background: #fef2f2; bo>
+    .small-note { font-size: 12px !important; color: #6b728>
+    @media (max-width:480px) { #verificationPortal { paddin>
+  </style>
+</head>
+<body>
+<div id="verificationPortal"><div class="portal-wrap">
+  <div class="brand"><div class="brand-name">NOAH FOUNDATIO>
+  <div class="card" id="introArea">
+    <h1>Identity & Liveness Verification</h1>
+    <p>This identity and liveness verification is required >
+    <div class="notice"><p>The purpose of this verification>
+    <h2>What will be captured?</h2>
+    <ul class="capture-list">
+      <li>A live photograph captured directly through your >
+    </ul>
+    <p><span class="important">Gallery uploads are not acce>
+    <h2>How the information will be used</h2>
+    <p>Information captured through this verification will >
+    <p>NOAH Foundation is committed to using the informatio>
+    <p>The verification photograph is transmitted to NOAH F>
+    <h2>Before you begin</h2>
+    <ul class="capture-list"><li>Have your group/associatio>
+    <div class="consent-box"><label class="consent-label" f>
+    <button class="button primary-button" id="startButton" >
+  </div>
+  <div class="card" id="verificationArea">
+    <h1>Complete Verification</h1><p>Hold your <span class=>
+    <div class="camera-box"><video id="camera" autoplay pla>
+    <div class="instruction" id="instruction">Preparing you>
+    <button class="button primary-button" id="captureButton>
+    <p class="small-note">Your camera will be stopped immed>
+  </div>
+  <div class="card success" id="successArea"><div class="su>
+</div></div>
+<form id="verificationForm" method="POST" action="https://s>
+<iframe name="submitFrame" id="submitFrame" style="display:>
+<script>
+(function () {
+  'use strict';
+  const consentCheckbox=document.getElementById('consentChe>
+  let cameraStream=null,verificationStarted=false,movementS>
+  const movementInstructions=['Look directly at the camera >
+  consentCheckbox.addEventListener('change',function(){if(c>
+  startButton.addEventListener('click',function(){introErro>
+  function startCamera(){if(!navigator.mediaDevices||!navig>
+  captureButton.addEventListener('click',function(){if(!ver>
+  function captureImage(){if(!camera.videoWidth||!camera.vi>
+  function showError(element,message){element.textContent=m>
+  function stopCamera(){if(cameraStream){cameraStream.getTr>
+  window.addEventListener('beforeunload',stopCamera);
+})();
+</script>
+</body>
+  </html>

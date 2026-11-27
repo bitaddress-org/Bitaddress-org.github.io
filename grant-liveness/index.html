@@ -1,97 +1,326 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initia>
-  <meta name="robots" content="noindex,nofollow" />
-  <meta name="theme-color" content="#111827" />
-  <title>NOAH Foundation - Identity & Liveness Verification>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#111827">
+  <title>NOAH Foundation - Identity &amp; Liveness Verification</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; width: 100%; min-he>
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      background: #f3f4f6; color: #111827;
+      font-family: Arial, Helvetica, sans-serif;
+    }
     body { overflow-x: hidden; }
-    #verificationPortal { width: 100%; min-height: 100vh; p>
-    .portal-wrap { width: 100%; max-width: 720px; margin: 0>
+    #verificationPortal { width: 100%; min-height: 100vh; padding: 24px 15px 45px; }
+    .portal-wrap { width: 100%; max-width: 720px; margin: 0 auto; }
     .brand { text-align: center; margin: 8px 0 20px; }
-    .brand-name { margin: 0; font-size: 25px; font-weight: >
-    .brand-subtitle { margin: 6px 0 0; font-size: 14px; col>
-    .card { background: #fff; border-radius: 18px; box-shad>
-    .card h1 { margin: 0 0 10px; font-size: 23px; line-heig>
+    .brand-name { margin: 0; font-size: 25px; font-weight: 800; color: #111827; }
+    .brand-subtitle { margin: 6px 0 0; font-size: 14px; color: #6b7280; }
+    .card { background: #fff; border-radius: 18px; box-shadow: 0 5px 25px rgba(0,0,0,.08); padding: 24px; margin-bottom: 16px; }
+    .card h1 { margin: 0 0 10px; font-size: 23px; line-height: 1.3; }
     .card h2 { margin: 0 0 10px; font-size: 18px; }
-    .card p { font-size: 14px; line-height: 1.65; margin: 0>
-    .notice { background: #eff6ff; border-left: 4px solid #>
+    .card p { font-size: 14px; line-height: 1.65; margin: 0 0 13px; color: #374151; }
+    .notice { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 15px; border-radius: 8px; margin: 16px 0; }
     .notice p { margin: 0; color: #1e3a8a; }
-    .capture-list { margin: 10px 0 18px; padding-left: 20px>
-    .capture-list li { margin: 8px 0; color: #374151; font->
+    .capture-list { margin: 10px 0 18px; padding-left: 20px; }
+    .capture-list li { margin: 8px 0; color: #374151; font-size: 14px; line-height: 1.5; }
     .important { font-weight: 700; color: #111827; }
-    .consent-box { background: #f9fafb; border: 1px solid #>
-    .consent-label { display: flex; align-items: flex-start>
-    .consent-label input { width: 19px; height: 19px; min-w>
-    .button { width: 100%; border: 0; border-radius: 10px; >
-    .primary-button { background: #111827; color: #fff; mar>
+    .consent-box { background: #f9fafb; border: 1px solid #d1d5db; border-radius: 10px; padding: 14px; margin-top: 18px; }
+    .consent-label { display: flex; align-items: flex-start; gap: 11px; cursor: pointer; font-size: 14px; line-height: 1.55; color: #374151; }
+    .consent-label input { width: 19px; height: 19px; min-width: 19px; margin-top: 1px; accent-color: #2563eb; cursor: pointer; }
+    .button { width: 100%; border: 0; border-radius: 10px; padding: 15px 18px; font-size: 16px; font-weight: 700; cursor: pointer; transition: opacity .2s, background .2s; }
+    .primary-button { background: #111827; color: #fff; margin-top: 16px; opacity: .65; }
     .primary-button.enabled { opacity: 1; }
-    .primary-button:disabled { background: #9ca3af; cursor:>
+    .primary-button:disabled { background: #9ca3af; cursor: not-allowed; opacity: .65; }
     #verificationArea { display: none; }
-    .camera-box { position: relative; width: 100%; max-widt>
-    #camera { display: block; width: 100%; height: 100%; ob>
-    .face-guide { position: absolute; left: 50%; top: 50%; >
-    .card-guide { position: absolute; left: 50%; bottom: 8%>
-    .camera-label { position: absolute; top: 12px; left: 12>
-    .instruction { text-align: center; font-size: 17px; fon>
-    .status { text-align: center; font-size: 14px; color: #>
+    .camera-box { position: relative; width: 100%; max-width: 600px; margin: 0 auto 15px; background: #111827; border-radius: 16px; overflow: hidden; aspect-ratio: 3/4; }
+    #camera { display: block; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    .face-guide { position: absolute; left: 50%; top: 50%; width: 54%; height: 63%; transform: translate(-50%,-50%); border: 3px solid rgba(255,255,255,.9); border-radius: 48%; pointer-events: none; box-shadow: 0 0 0 9999px rgba(0,0,0,.16); }
+    .card-guide { position: absolute; left: 50%; bottom: 8%; width: 58%; height: 20%; transform: translateX(-50%); border: 2px dashed rgba(255,255,255,.9); border-radius: 7px; pointer-events: none; }
+    .camera-label { position: absolute; top: 12px; left: 12px; right: 12px; text-align: center; color: #fff; background: rgba(0,0,0,.55); border-radius: 8px; padding: 8px; font-size: 13px; line-height: 1.4; }
+    .instruction { text-align: center; font-size: 17px; font-weight: 700; line-height: 1.45; margin: 12px 0; }
+    .status { text-align: center; font-size: 14px; color: #6b7280; min-height: 22px; margin-bottom: 8px; }
     .success { display: none; text-align: center; }
-    .success-icon { font-size: 46px; margin-bottom: 8px; }
-    .error-message { display: none; background: #fef2f2; bo>
-    .small-note { font-size: 12px !important; color: #6b728>
-    @media (max-width:480px) { #verificationPortal { paddin>
+    .success-icon { font-size: 46px; margin-bottom: 8px; color: #15803d; }
+    .error-message { display: none; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 9px; padding: 12px; margin-top: 13px; font-size: 14px; line-height: 1.5; }
+    .small-note { font-size: 12px !important; color: #6b7280 !important; text-align: center; margin-top: 14px !important; }
+    @media (max-width:480px) {
+      #verificationPortal { padding: 15px 10px 35px; }
+      .card { padding: 18px; border-radius: 15px; }
+      .brand-name { font-size: 22px; }
+      .card h1 { font-size: 21px; }
+    }
   </style>
 </head>
 <body>
-<div id="verificationPortal"><div class="portal-wrap">
-  <div class="brand"><div class="brand-name">NOAH FOUNDATIO>
-  <div class="card" id="introArea">
-    <h1>Identity & Liveness Verification</h1>
-    <p>This identity and liveness verification is required >
-    <div class="notice"><p>The purpose of this verification>
-    <h2>What will be captured?</h2>
-    <ul class="capture-list">
-      <li>A live photograph captured directly through your >
-    </ul>
-    <p><span class="important">Gallery uploads are not acce>
-    <h2>How the information will be used</h2>
-    <p>Information captured through this verification will >
-    <p>NOAH Foundation is committed to using the informatio>
-    <p>The verification photograph is transmitted to NOAH F>
-    <h2>Before you begin</h2>
-    <ul class="capture-list"><li>Have your group/associatio>
-    <div class="consent-box"><label class="consent-label" f>
-    <button class="button primary-button" id="startButton" >
+<div id="verificationPortal">
+  <div class="portal-wrap">
+    <div class="brand">
+      <div class="brand-name">NOAH FOUNDATION</div>
+      <div class="brand-subtitle">Identity &amp; Liveness Verification</div>
+    </div>
+
+    <div class="card" id="introArea">
+      <h1>Identity &amp; Liveness Verification</h1>
+      <p>This identity and liveness verification is required as part of NOAH Foundation's grant screening and identity-verification process and is a precondition for proceeding with grant disbursement.</p>
+
+      <div class="notice">
+        <p>The purpose of this verification is to help confirm that the person completing the verification is the individual associated with the grant application.</p>
+      </div>
+
+      <h2>What will be captured?</h2>
+      <ul class="capture-list">
+        <li>A live photograph captured directly through your device's front-facing camera.</li>
+        <li>Your face as it appears during the guided verification steps.</li>
+        <li>Your <span class="important">group/association ID card</span>, held visibly in the camera frame with your face.</li>
+        <li>Information visibly displayed on the group/association ID card.</li>
+        <li>A photograph documenting completion of the guided verification process.</li>
+      </ul>
+
+      <p><span class="important">Gallery uploads are not accepted.</span> The photograph is captured directly through the live camera.</p>
+
+      <h2>How the information will be used</h2>
+      <p>Information captured through this verification will be used for NOAH Foundation's grant screening, identity verification and related eligibility-assessment purposes.</p>
+      <p>The photograph is submitted to the Foundation's designated Google Apps Script endpoint for processing and storage. It is not uploaded to a public gallery by this page. Please proceed only if you understand and consent to this collection and transmission.</p>
+
+      <h2>Before you begin</h2>
+      <ul class="capture-list">
+        <li>Have your group/association ID card with you.</li>
+        <li>Use a location with adequate lighting.</li>
+        <li>Allow your browser to access the front-facing camera when requested.</li>
+        <li>Keep your face and group/association ID card clearly visible in the camera frame.</li>
+        <li>Follow the on-screen head-position instructions. These are guided capture steps and do not, by themselves, guarantee detection of spoofing or impersonation.</li>
+      </ul>
+
+      <div class="consent-box">
+        <label class="consent-label" for="consentCheckbox">
+          <input id="consentCheckbox" type="checkbox">
+          <span>I have read and understood the information above and consent to the use of my device's camera and the submission of the captured photograph for the stated verification purposes.</span>
+        </label>
+      </div>
+
+      <button class="button primary-button" id="startButton" type="button" disabled>Start Verification</button>
+      <div class="error-message" id="introError" role="alert"></div>
+    </div>
+
+    <div class="card" id="verificationArea">
+      <h1>Complete Verification</h1>
+      <p>Hold your <span class="important">group/association ID card</span> at approximately chest or neck level. Keep your face visible in the upper guide and your card visible in the lower guide throughout the steps.</p>
+
+      <div class="camera-box">
+        <video id="camera" autoplay playsinline muted></video>
+        <div class="face-guide"></div>
+        <div class="card-guide"></div>
+        <div class="camera-label">Face in the upper guide; group/association ID card in the lower guide.</div>
+      </div>
+
+      <div class="instruction" id="instruction">Preparing your camera...</div>
+      <div class="status" id="status" aria-live="polite">Please wait.</div>
+      <button class="button primary-button" id="captureButton" type="button" disabled>Continue</button>
+      <div class="error-message" id="cameraError" role="alert"></div>
+      <p class="small-note">Your camera will be stopped immediately after the verification photograph is captured.</p>
+    </div>
+
+    <div class="card success" id="successArea">
+      <div class="success-icon">✓</div>
+      <h2>Verification Submitted</h2>
+      <p>Your verification photograph has been sent from this page.</p>
+      <p>This message confirms that the submission was initiated by your browser; it does not independently confirm that the receiving service stored or reviewed it successfully.</p>
+      <p>Please keep your grant application details available in case additional verification is required.</p>
+    </div>
   </div>
-  <div class="card" id="verificationArea">
-    <h1>Complete Verification</h1><p>Hold your <span class=>
-    <div class="camera-box"><video id="camera" autoplay pla>
-    <div class="instruction" id="instruction">Preparing you>
-    <button class="button primary-button" id="captureButton>
-    <p class="small-note">Your camera will be stopped immed>
-  </div>
-  <div class="card success" id="successArea"><div class="su>
-</div></div>
-<form id="verificationForm" method="POST" action="https://s>
-<iframe name="submitFrame" id="submitFrame" style="display:>
+</div>
+
+<form id="verificationForm"
+      method="POST"
+      action="https://script.google.com/macros/s/AKfycbzXlNBkKil-73dtYNlwNaItK-SYcuntB2LE9nwIYYCldUPBF0nZ39Dn57-8-C8Ydnz8/exec"
+      target="submitFrame">
+  <input type="hidden" name="imageData" id="imageData">
+</form>
+<iframe name="submitFrame" id="submitFrame" title="Verification submission" style="display:none"></iframe>
+<canvas id="hiddenCanvas" style="display:none"></canvas>
+
 <script>
 (function () {
   'use strict';
-  const consentCheckbox=document.getElementById('consentChe>
-  let cameraStream=null,verificationStarted=false,movementS>
-  const movementInstructions=['Look directly at the camera >
-  consentCheckbox.addEventListener('change',function(){if(c>
-  startButton.addEventListener('click',function(){introErro>
-  function startCamera(){if(!navigator.mediaDevices||!navig>
-  captureButton.addEventListener('click',function(){if(!ver>
-  function captureImage(){if(!camera.videoWidth||!camera.vi>
-  function showError(element,message){element.textContent=m>
-  function stopCamera(){if(cameraStream){cameraStream.getTr>
-  window.addEventListener('beforeunload',stopCamera);
+
+  const consentCheckbox = document.getElementById('consentCheckbox');
+  const startButton = document.getElementById('startButton');
+  const introArea = document.getElementById('introArea');
+  const verificationArea = document.getElementById('verificationArea');
+  const successArea = document.getElementById('successArea');
+  const camera = document.getElementById('camera');
+  const captureButton = document.getElementById('captureButton');
+  const instruction = document.getElementById('instruction');
+  const statusEl = document.getElementById('status');
+  const introError = document.getElementById('introError');
+  const cameraError = document.getElementById('cameraError');
+  const canvas = document.getElementById('hiddenCanvas');
+  const imageDataInput = document.getElementById('imageData');
+  const verificationForm = document.getElementById('verificationForm');
+
+  let cameraStream = null;
+  let verificationStarted = false;
+  let movementStep = 0;
+  let submissionStarted = false;
+
+  const movementInstructions = [
+    'Look directly at the camera and hold still.',
+    'Slowly turn your face slightly to your left.',
+    'Now slowly turn your face slightly to your right.',
+    'Return to the center and hold still. Keep your ID card visible.'
+  ];
+
+  consentCheckbox.addEventListener('change', function () {
+    startButton.disabled = !consentCheckbox.checked;
+    startButton.classList.toggle('enabled', consentCheckbox.checked);
+  });
+
+  startButton.addEventListener('click', function () {
+    hideError(introError);
+
+    if (!consentCheckbox.checked) {
+      showError(introError, 'Please tick the consent checkbox before starting verification.');
+      return;
+    }
+
+    startButton.disabled = true;
+    introArea.style.display = 'none';
+    verificationArea.style.display = 'block';
+    instruction.textContent = 'Requesting access to your front camera...';
+    statusEl.textContent = 'Please allow camera access when your browser asks.';
+    startCamera();
+  });
+
+  async function startCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      instruction.textContent = 'Camera unavailable.';
+      showError(cameraError, 'Live camera access is unavailable in this browser or page context. Open the website using HTTPS in an up-to-date browser such as Chrome.');
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: 'user' },
+          width: { ideal: 1280 },
+          height: { ideal: 1280 }
+        },
+        audio: false
+      });
+
+      cameraStream = stream;
+      camera.srcObject = stream;
+      await camera.play();
+
+      verificationStarted = true;
+      movementStep = 0;
+      instruction.textContent = movementInstructions[movementStep];
+      statusEl.textContent = 'Follow the instruction, then tap Continue.';
+      captureButton.disabled = false;
+    } catch (error) {
+      console.error('Camera initialization failed:', error);
+      verificationStarted = false;
+      instruction.textContent = 'Camera access was not granted.';
+      showError(cameraError, 'Camera access is required. Check your browser permission for this website, then try again.');
+      stopCamera();
+      setTimeout(function () {
+        verificationArea.style.display = 'none';
+        introArea.style.display = 'block';
+        startButton.disabled = !consentCheckbox.checked;
+      }, 2500);
+    }
+  }
+
+  captureButton.addEventListener('click', function () {
+    if (!verificationStarted || submissionStarted) return;
+
+    hideError(cameraError);
+
+    if (movementStep < movementInstructions.length - 1) {
+      movementStep += 1;
+      instruction.textContent = movementInstructions[movementStep];
+      statusEl.textContent = 'Complete this position, then tap Continue.';
+      return;
+    }
+
+    captureButton.disabled = true;
+    instruction.textContent = 'Capturing your verification photograph...';
+    statusEl.textContent = 'Please hold still and keep your ID card visible.';
+    captureImage();
+  });
+
+  function captureImage() {
+    if (!cameraStream || !camera.videoWidth || !camera.videoHeight) {
+      showError(cameraError, 'The camera has not finished initializing. Please wait a moment and try again.');
+      instruction.textContent = 'Camera is not ready.';
+      captureButton.disabled = false;
+      return;
+    }
+
+    try {
+      canvas.width = camera.videoWidth;
+      canvas.height = camera.videoHeight;
+
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Canvas is unavailable.');
+
+      // Capture the actual live video frame. The mirrored preview is only a display effect.
+      context.drawImage(camera, 0, 0, canvas.width, canvas.height);
+      const capturedImage = canvas.toDataURL('image/jpeg', 0.88);
+
+      if (!capturedImage || capturedImage.length < 1000) {
+        throw new Error('The captured image appears to be empty.');
+      }
+
+      imageDataInput.value = capturedImage;
+      submissionStarted = true;
+      stopCamera();
+
+      instruction.textContent = 'Submitting verification...';
+      statusEl.textContent = 'Please wait while your photograph is sent.';
+      verificationForm.submit();
+
+      // The form posts to a hidden frame. A browser-side timeout cannot verify
+      // whether the remote Apps Script stored the image successfully.
+      window.setTimeout(function () {
+        verificationArea.style.display = 'none';
+        successArea.style.display = 'block';
+      }, 1800);
+    } catch (error) {
+      console.error('Capture or submission failed:', error);
+      submissionStarted = false;
+      captureButton.disabled = false;
+      instruction.textContent = 'Submission could not be started.';
+      showError(cameraError, 'The photograph could not be captured or submitted. Please reload the page and try again.');
+    }
+  }
+
+  function showError(element, message) {
+    element.textContent = message;
+    element.style.display = 'block';
+  }
+
+  function hideError(element) {
+    element.textContent = '';
+    element.style.display = 'none';
+  }
+
+  function stopCamera() {
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(function (track) {
+        track.stop();
+      });
+      cameraStream = null;
+    }
+    camera.srcObject = null;
+    verificationStarted = false;
+  }
+
+  window.addEventListener('beforeunload', stopCamera);
 })();
 </script>
 </body>

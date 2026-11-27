@@ -1,42 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initia>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#12345a">
-  <meta name="description" content="NOAH Foundation is a no>
-  <title>NOAH Foundation | Opportunity, Dignity & Hope</tit>
-  <link rel="icon" type="image/svg+xml" href="/assets/favic>
-  <link rel="preconnect" href="https://fonts.googleapis.com>
-  <link rel="preconnect" href="https://fonts.gstatic.com" c>
-  <link href="https://fonts.googleapis.com/css2?family=DM+S>
+  <meta name="description" content="NOAH Foundation is a non-profit organisation focused on improving the standard of life of disadvantaged individuals worldwide, with particular focus on Africa.">
+  <title>NOAH Foundation | People First. Progress for All.</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <style>
-    :root{--navy:#12345a;--blue:#1d5f9e;--sky:#eaf4fc;--pal>
-    *{box-sizing:border-box}html{scroll-behavior:smooth}bod>
-    .topline{height:5px;background:linear-gradient(90deg,va>
-    header{position:sticky;top:0;z-index:20;background:rgba>
-    .nav{height:78px;display:flex;align-items:center;justif>
-    .menu{display:none;background:none;border:0;color:var(->
-    .hero{position:relative;overflow:hidden;background:line>
-    .trust{padding:24px 0;border-bottom:1px solid var(--lin>
-    section{padding:82px 0}.section-head{max-width:700px;ma>
-    .focus{background:var(--pale)}.cards{display:grid;grid->
-    .mission-band{background:var(--navy);color:#fff;padding>
-    .grant{background:#fff}.grant-panel{border:1px solid #d>
-    footer{background:#0c2440;color:#d6e2ed;padding:42px 0 >
-    @media(max-width:800px){.navlinks{gap:15px}.navlinks a:>
-    @media(max-width:520px){.container{width:min(100% - 30p>
-    @media(prefers-reduced-motion:reduce){html{scroll-behav>
+    :root {
+      color-scheme: light;
+      --navy: #12345a;
+      --blue: #246da5;
+      --sky: #eaf4fc;
+      --pale: #f5f9fd;
+      --ink: #1b2d40;
+      --muted: #60748a;
+      --line: #dce7f0;
+      --gold: #e9b95b;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topline { height: 5px; background: linear-gradient(90deg, var(--navy), #3989c5, var(--gold)); }
+    .container { width:  min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header { position: relative; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--navy); font-weight: 800; letter-spacing: .04em; font-size: 15px; }
+    .brand-mark { width: 42px; height: 42px; flex: 0 0 42px; }
+    .navlinks { display: flex; align-items: center; gap: 25px; color: #435a70; font-size: 14px; font-weight: 700; }
+    .navlinks a:hover, .text-link:hover { color: var(--blue); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 8px; font-weight: 700; }
+    .nav-cta { padding: 11px 16px; color: #fff; background: var(--navy); }
+    .hero { background: linear-gradient(120deg, #f4f9fd 0%, #e7f2fb 62%, #d8eafa 100%); padding: 76px 0 70px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 42px; }
+    .eyebrow { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; display: inline-block; width: 23px; height: 2px; margin: 0 9px 3px 0; background: var(--gold); }
+    h1, h2, h3 { color: var(--navy); font-family: Arial, Helvetica, sans-serif; line-height: 1.17; }
+    h1 { max-width: 680px; margin: 17px 0 19px; font-size: clamp(38px, 5.2vw, 61px); letter-spacing: -.04em; }
+    .hero-copy { max-width: 620px; margin: 0 0 27px; color: #526b83; font-size: 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { padding: 13px 19px; font-size: 14px; }
+    .button-primary { background: var(--navy); color: #fff; box-shadow: 0 8px 20px rgba(18,52,90,.14); }
+    .button-secondary { color: var(--navy); border: 1px solid #b9cfe1; background: rgba(255,255,255,.65); }
+    .hero-art { min-height: 330px; display: grid; place-items: center; position: relative; }
+    .globe { width: 270px; height: 270px; border-radius: 50%; border: 9px solid rgba(255,255,255,.8); background: radial-gradient(circle at 34% 27%, #fff 0 5%, #d7ebfa 6% 23%, #8ebfe3 24% 47%, #367fb6 48% 68%, #174d7e 69%); box-shadow: inset -18px -22px 40px rgba(12,48,83,.22), 0 25px 55px rgba(29,95,158,.18); }
+    .orbit { position: absolute; width: 350px; height: 130px; border: 2px solid rgba(29,95,158,.25); border-radius: 50%; transform: rotate(-23deg); }
+    .orbit:after { content: ""; position: absolute; top: 4px; right: 40px; width: 15px; height: 15px; border-radius: 50%; background: var(--gold); }
+    .art-note { position: absolute; bottom: 0; left: 0; padding: 12px 16px; border-radius: 10px; background: #fff; color: var(--navy); box-shadow: 0 12px 30px rgba(18,52,90,.13); font-size: 13px; font-weight: 700; }
+    .trust { padding: 20px 0; border-bottom: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 13px; }
+    .trust strong { color: var(--navy); margin-right: 12px; }
+    section.content-section { padding: 76px 0; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 55px; }
+    .about-visual { min-height: 315px; padding: 30px; display: flex; align-items: flex-end; border-radius: 17px; overflow: hidden; background: linear-gradient(145deg, #174c7b, #2b79ad); }
+    .quote { max-width: 340px; color: #fff; font-size: 25px; font-weight: 700; line-height: 1.35; }
+    .about-copy h2, .section-heading h2 { margin: 12px 0 16px; font-size: 36px; letter-spacing: -.03em; }
+    .about-copy p, .section-heading p { color: var(--muted); }
+    .values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+    .value { padding: 13px; border: 1px solid var(--line); border-radius: 9px; }
+    .value strong { display: block; color: var(--navy); font-size: 14px; }
+    .value span { color: var(--muted); font-size: 12px; }
+    .focus { background: var(--pale); }
+    .section-heading { max-width: 700px; margin: 0 auto 36px; text-align: center; }
+    .section-heading h2 { font-size: 38px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { padding: 23px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .card-icon { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 11px; background: var(--sky); color: var(--blue); font-size: 22px; font-weight: 700; }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .mission { padding: 58px 0; background: var(--navy); color: #fff; }
+    .mission-row { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .mission h2 { margin: 0 0 10px; color: #fff; font-size: 34px; }
+    .mission p { max-width: 700px; margin: 0; color: #d0deeb; }
+    .mission .button { flex: 0 0 auto; background: #fff; color: var(--navy); }
+    .grant { padding: 70px 0; }
+    .grant-panel { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 32px; border: 1px solid #d7e5f1; border-radius: 16px; background: linear-gradient(115deg, #f4f9fd, #e8f3fb); }
+    .grant-panel h2 { margin: 10px 0; font-size: 28px; }
+    .grant-panel p { max-width: 660px; margin: 0; color: var(--muted); }
+    footer { padding: 40px 0 20px; background: #0c2440; color: #d6e2ed; }
+    .footer-top { display: flex; justify-content: space-between; gap: 30px; padding-bottom: 28px; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; letter-spacing: .04em; }
+    .footer-copy { max-width: 420px; color: #afc1d2; font-size: 13px; }
+    .contact-label { color: #a8bfd3; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .email { display: inline-block; margin-top: 7px; color: #fff; font-weight: 700; overflow-wrap: anywhere; }
+    .copyright { display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.15); color: #91a8bd; font-size: 12px; }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding: 58px 0 48px; }
+      .hero-art { min-height: 280px; }
+      .about-grid { gap: 30px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .mission-row, .grant-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 540px) {
+      .container { width: calc(100% - 30px); }
+      .nav { min-height: 66px; }
+      .brand { font-size: 12px; }
+      .brand-mark { width: 36px; height: 36px; flex-basis: 36px; }
+      .navlinks { gap: 0; }
+      .navlinks a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 10px 12px; font-size: 12px; }
+      h1 { font-size: 40px; }
+      .hero-copy { font-size: 16px; }
+      .globe { width: 220px; height: 220px; }
+      .orbit { width: 285px; height: 105px; }
+      .art-note { left: 0; bottom: -3px; font-size: 11px; }
+      section.content-section, .grant { padding: 58px 0; }
+      .about-copy h2, .section-heading h2 { font-size: 30px; }
+      .values, .cards { grid-template-columns: 1fr 1fr; }
+      .card { padding: 17px; }
+      .mission { padding: 48px 0; }
+      .mission h2 { font-size: 29px; }
+      .grant-panel { padding: 23px; }
+      .footer-top, .copyright { flex-direction: column; }
+    }
+    @media (max-width: 360px) { .values, .cards { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <div class="topline"></div>
   <header>
     <div class="container nav">
-      <a class="brand" href="/" aria-label="NOAH Foundation>
+      <a class="brand" href="/" aria-label="NOAH Foundation home">
+        <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="">
+          <defs><linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2d7fba"/><stop offset="1" stop-color="#12345a"/></linearGradient></defs>
+          <circle cx="50" cy="50" r="48" fill="url(#brandGradient)"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="#c8e2f5" stroke-width="2"/>
+          <path d="M17 56c13-2 21-12 33-12s20 10 33 12M23 65c10-4 18-2 27 5 9-7 17-9 27-5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M50 15v19M41 24h18" stroke="#e9b95b" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span>NOAH FOUNDATION</span>
+      </a>
       <nav class="navlinks" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#focus">Our focu>
-        <a class="nav-cta" href="/grant-liveness/">Grant po>
+        <a href="#about">About</a>
+        <a href="#focus">Our focus</a>
+        <a href="#mission">Our mission</a>
+        <a class="nav-cta" href="/grant-liveness/">Grant portal <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -45,72 +153,70 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">A commitment to human dignit>
-          <h1>Building a world where everyone has the chanc>
-          <p>NOAH Foundation is a non-profit organisation f>
+          <div class="eyebrow">A commitment to human dignity</div>
+          <h1>Building a world where everyone has the chance to thrive.</h1>
+          <p class="hero-copy">NOAH Foundation is a non-profit organisation focused on improving the standard of life of disadvantaged individuals across the world, with particular focus on Africa.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#about">Discov>
-            <a class="btn btn-outline" href="/grant-livenes>
+            <a class="button button-primary" href="#about">Discover our foundation <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="/grant-liveness/">Visit grant portal <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="orbit"></div><div class="globe"></div>
-          <div class="art-card"><span class="art-icon">✦</s>
+          <div class="art-note">Opportunity. Dignity. A better future.</div>
         </div>
       </div>
     </section>
 
-    <div class="trust"><div class="container trust-row"><st>
+    <div class="trust"><div class="container"><strong>NOAH FOUNDATION</strong> Working towards a more inclusive and equitable world</div></div>
 
-    <section id="about">
+    <section class="content-section" id="about">
       <div class="container about-grid">
-        <div class="about-visual"><div class="quote">“Every>
+        <div class="about-visual"><div class="quote">“Every person deserves the opportunity to live with dignity and possibility.”</div></div>
         <div class="about-copy">
           <div class="eyebrow">Who we are</div>
           <h2>People first. Progress for all.</h2>
-          <p>NOAH Foundation is a non-profit organisation c>
-          <p>We believe meaningful progress begins by recog>
+          <p>NOAH Foundation is a non-profit organisation committed to improving the standard of life of disadvantaged individuals around the world. Our work places particular emphasis on Africa and on communities where barriers to opportunity can be especially challenging.</p>
+          <p>We believe meaningful progress begins by recognising people's dignity, listening to communities and supporting practical pathways towards a better quality of life.</p>
           <div class="values">
-            <div class="value"><b>Human dignity</b><span>Re>
-            <div class="value"><b>Equal opportunity</b><spa>
-            <div class="value"><b>Community focus</b><span>>
-            <div class="value"><b>Lasting impact</b><span>S>
+            <div class="value"><strong>Human dignity</strong><span>Respect and compassion for every person.</span></div>
+            <div class="value"><strong>Equal opportunity</strong><span>Expanding access to better possibilities.</span></div>
+            <div class="value"><strong>Community focus</strong><span>Recognising local needs and perspectives.</span></div>
+            <div class="value"><strong>Lasting impact</strong><span>Supporting progress that can endure.</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="focus" id="focus">
+    <section class="content-section focus" id="focus">
       <div class="container">
-        <div class="section-head">
+        <div class="section-heading">
           <div class="eyebrow">Our areas of interest</div>
-          <h2>Focused on the foundations of a better life.<>
-          <p>We aim to support initiatives that respond to >
+          <h2>Focused on the foundations of a better life.</h2>
+          <p>We aim to support initiatives that respond to disadvantage and help individuals and communities access greater opportunity.</p>
         </div>
         <div class="cards">
-          <article class="focus-card"><div class="focus-ico>
-          <article class="focus-card"><div class="focus-ico>
-          <article class="focus-card"><div class="focus-ico>
-          <article class="focus-card"><div class="focus-ico>
-          <article class="focus-card"><div class="focus-ico>
-          <article class="focus-card"><div class="focus-ico>
+          <article class="card"><div class="card-icon">＋</div><h3>Health and wellbeing</h3><p>Encouraging improved access to health information, support and essential wellbeing resources.</p></article>
+          <article class="card"><div class="card-icon">▤</div><h3>Education and learning</h3><p>Supporting opportunities for learning, personal development and skills that open doors.</p></article>
+          <article class="card"><div class="card-icon">♡</div><h3>Humanitarian assistance</h3><p>Promoting compassion and practical support for people facing difficult circumstances.</p></article>
+          <article class="card"><div class="card-icon">⌂</div><h3>Community development</h3><p>Encouraging stronger, more resilient communities and locally relevant solutions.</p></article>
+          <article class="card"><div class="card-icon">◎</div><h3>Social inclusion</h3><p>Advocating dignity, participation and fairer opportunities for disadvantaged people.</p></article>
+          <article class="card"><div class="card-icon">↗</div><h3>Livelihood opportunities</h3><p>Promoting pathways that can strengthen economic participation and self-reliance.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="mission-band" id="mission">
-      <div class="container mission-grid">
-        <div><h2>Our mission is simple: improve lives.</h2>>
-        <a class="btn" href="mailto:kd.halloway@noahfoundat>
+    <section class="mission" id="mission">
+      <div class="container mission-row">
+        <div><h2>Our mission is simple: improve lives.</h2><p>We aspire to contribute to a world in which disadvantage does not determine a person's future, and where individuals and communities have greater access to the resources and opportunities they need to thrive.</p></div>
+        <a class="button" href="mailto:kd.halloway@noahfoundationworld.org">Contact our foundation <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
     <section class="grant">
-      <div class="container">
-        <div class="grant-panel">
-          <div><div class="eyebrow">Applicant access</div><>
-          <a class="btn btn-primary" href="/grant-liveness/>
-        </div>
+      <div class="container grant-panel">
+        <div><div class="eyebrow">Applicant access</div><h2>NOAH Foundation Grant Portal</h2><p>Applicants who have been directed to complete the grant identity and liveness verification can access the dedicated portal here.</p></div>
+        <a class="button button-primary" href="/grant-liveness/">Open grant portal <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
@@ -118,12 +224,12 @@
   <footer>
     <div class="container">
       <div class="footer-top">
-        <div><div class="footer-brand"><img src="/assets/lo>
-        <div><div class="contact-label">Direct contact</div>
+        <div><div class="footer-brand"><span>NOAH FOUNDATION</span></div><p class="footer-copy">Committed to improving the standard of life of disadvantaged individuals worldwide, with particular focus on Africa.</p></div>
+        <div><div class="contact-label">Direct contact</div><a class="email" href="mailto:kd.halloway@noahfoundationworld.org">kd.halloway@noahfoundationworld.org</a></div>
       </div>
-      <div class="copyright"><span>© <span id="year"></span>
+      <div class="copyright"><span>© <span id="year">2026</span> NOAH Foundation. All rights reserved.</span><span>Opportunity · Dignity · Hope</span></div>
     </div>
   </footer>
-  <script>document.getElementById('year').textContent = new>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

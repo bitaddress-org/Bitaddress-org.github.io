@@ -91,6 +91,29 @@
     .footer-copy { max-width: 420px; color: #afc1d2; font-size: 13px; }
     .contact-label { color: #a8bfd3; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
     .email { display: inline-block; margin-top: 7px; color: #fff; font-weight: 700; overflow-wrap: anywhere; }
+.blog-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #f2c66d, #e9b95b);
+  color: #102b48;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 5px 14px rgba(0,0,0,.2);
+  transition: transform .2s ease, filter .2s ease;
+}
+.blog-button:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+}
+.blog-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
     .copyright { display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.15); color: #91a8bd; font-size: 12px; }
     @media (max-width: 800px) {
       .hero-grid, .about-grid { grid-template-columns: 1fr; }
@@ -224,7 +247,14 @@
   <footer>
     <div class="container">
       <div class="footer-top">
-        <div><div class="footer-brand"><span>NOAH FOUNDATION</span></div><p class="footer-copy">Committed to improving the standard of life of disadvantaged individuals worldwide, with particular focus on Africa.</p></div>
+        <div><div class="footer-brand"><span>NOAH FOUNDATION</span></div><p class="footer-copy">Committed to improving the standard of life of disadvantaged individuals worldwide, with particular focus on Africa.</p>
+          <a class="blog-button"
+   href="https://noahfoundationworld.blogspot.org/"
+   target="_blank"
+   rel="noopener noreferrer">
+  Our Blog <span aria-hidden="true">↗</span>
+</a>
+</div>
         <div><div class="contact-label">Direct contact</div><a class="email" href="mailto:kd.halloway@noahfoundationworld.org">kd.halloway@noahfoundationworld.org</a></div>
       </div>
       <div class="copyright"><span>© <span id="year">2026</span> NOAH Foundation. All rights reserved.</span><span>Opportunity · Dignity · Hope</span></div>

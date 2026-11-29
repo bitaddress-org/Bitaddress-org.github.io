@@ -114,6 +114,33 @@
   outline: 3px solid #fff;
   outline-offset: 3px;
 }
+    
+.herbal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 13px 22px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #28a745, #137a35);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 5px 14px rgba(0,0,0,.2);
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.herbal-button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.herbal-button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
     .copyright { display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.15); color: #91a8bd; font-size: 12px; }
     @media (max-width: 800px) {
       .hero-grid, .about-grid { grid-template-columns: 1fr; }
@@ -195,6 +222,13 @@ s0.parentNode.insertBefore(s1,s0);
           <div class="actions">
             <a class="button button-primary" href="#about">Discover our foundation <span aria-hidden="true">→</span></a>
             <a class="button button-secondary" href="/grant-liveness/">Visit grant portal <span aria-hidden="true">↗</span></a>
+            <a class="herbal-button"
+   href="https://noahfoundationworld.blogspot.com/"
+   target="_blank"
+   rel="noopener noreferrer">
+  Herbal breakthroughs in HIV and Herpes treatments
+  <span aria-hidden="true">↗</span>
+</a>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">

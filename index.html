@@ -473,6 +473,37 @@ html {
     width: 100%;
   }
     }
+    
+.live-chat-container {
+  text-align: center;
+  margin: 30px auto 15px;
+}
+
+.live-chat-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 30px;
+  background: linear-gradient(135deg, #087b83, #123d68);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+}
+
+.live-chat-button:hover {
+  transform: translateY(-3px);
+}
+
+.live-chat-container p {
+  margin-top: 12px;
+  font-size: 14px;
+    }
+    
   </style>
 </head>
   <!--Start of Tawk.to Script-->
@@ -508,6 +539,9 @@ s0.parentNode.insertBefore(s1,s0);
         <a href="#mission">Our mission</a>
         <a href="#crypto-recovery">Crypto recovery</a>
         <a class="nav-cta" href="/grant-liveness/">Grant portal <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href="#contact">
+  Contact us <span aria-hidden="true">↓</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -582,7 +616,7 @@ s0.parentNode.insertBefore(s1,s0);
     <section class="mission" id="mission">
       <div class="container mission-row">
         <div><h2>Our mission is simple: improve lives.</h2><p>We aspire to contribute to a world in which disadvantage does not determine a person's future, and where individuals and communities have greater access to the resources and opportunities they need to thrive.</p></div>
-        <a class="button" href="mailto:kd.halloway@noahfoundationworld.org">Contact our foundation <span aria-hidden="true">→</span></a>
+        <a class="button" href="mailto:info@noahfoundationworld.org">Contact our foundation <span aria-hidden="true">→</span></a>
       </div>
     </section>
     
@@ -804,12 +838,33 @@ s0.parentNode.insertBefore(s1,s0);
   Our Blog <span aria-hidden="true">↗</span>
 </a>
 </div>
-        <div><div class="contact-label">Direct contact</div><a class="email" href="mailto:info@noahfoundationworld.org">kd.halloway@noahfoundationworld.org</a></div>
-        <div class="contact-label" style="margin-top:20px;">Cryptocurrency recovery enquiries</div>
-<a class="email" href="mailto:cryptorecovery@noahfoundationworld.org">
-  cryptorecovery@noahfoundationworld.org
-</a>
-      </div>
+
+<div id="contact">
+  <div>
+    <div class="contact-label">Direct contact</div>
+    <a class="email" href="mailto:info@noahfoundationworld.org">
+      info@noahfoundationworld.org
+    </a>
+  </div>
+
+  <div class="contact-label" style="margin-top:20px;">
+    Cryptocurrency recovery enquiries
+  </div>
+
+  <a class="email" href="mailto:cryptorecovery@noahfoundationworld.org">
+    cryptorecovery@noahfoundationworld.org
+  </a>
+
+  <!-- LIVE AGENT CHAT BUTTON -->
+  <div class="live-chat-container">
+    <button type="button" class="live-chat-button"
+      onclick="if (window.Tawk_API && typeof window.Tawk_API.maximize === 'function') { window.Tawk_API.maximize(); }">
+      💬 Click here to chat with our live agents
+    </button>
+    <p>Need assistance? Chat with our team directly.</p>
+  </div>
+</div>
+
       <div class="copyright"><span>© <span id="year">2026</span> NOAH Foundation. All rights reserved.</span><span>Opportunity · Dignity · Hope</span></div>
     </div>
   </footer>
